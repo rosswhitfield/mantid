@@ -1,0 +1,1 @@
+- The new algorithm :ref:`SetReflectometryGravityParameters <algm-SetReflectometryGravityParameters>` sets up the gravity correction of :ref:`ConvertToMD <algm-ConvertToMD>` (``QDimensions=Q3DGravity``) for REF_L, from the slit and angle logs of the run.

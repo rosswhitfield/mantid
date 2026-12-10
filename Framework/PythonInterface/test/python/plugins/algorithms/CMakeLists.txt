@@ -145,6 +145,7 @@ set(TEST_PY_FILES
     SaveReflectionsTest.py
     ExtractMonitorsTest.py
     SetDetScaleTest.py
+    SetReflectometryGravityParametersTest.py
     SetSampleFromLogsTest.py
     SortByQVectorsTest.py
     SortDetectorsTest.py

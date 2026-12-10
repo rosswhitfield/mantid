@@ -140,7 +140,9 @@ horizontally but a height :math:`k_g X_1 X_2` below it: the incoming slope is
 
 ``Q3DGravity`` supports ``dEAnalysisMode=Elastic`` only and does not support
 ``LorentzCorrection``. ``Q3DFrames`` and ``QConversionScales`` work as for ``Q3D``.
-It takes the geometry from these sample logs of the input workspace.
+It takes the geometry from these sample logs of the input workspace. For REF_L,
+:ref:`algm-SetReflectometryGravityParameters` fills them from the instrument's
+own logs.
 
 .. list-table::
    :header-rows: 1
@@ -176,13 +178,9 @@ are dropped. The time-of-flight to wavelength conversion is unchanged.
 
 .. code-block:: python
 
-   # the detector must already be at its true angle for the run
+   # REF_L: the detector must already be at its true angle for the run
    ws = LoadEventNexus("REF_L_<run number>.nxs.h5")
-   AddSampleLog(ws, LogName="gravity_slit_near_distance", LogText="0.135", LogType="Number", LogUnit="m")
-   AddSampleLog(ws, LogName="gravity_slit_far_distance", LogText="1.485", LogType="Number", LogUnit="m")
-   AddSampleLog(ws, LogName="gravity_beam_elevation", LogText="-0.0112", LogType="Number", LogUnit="rad")
-   # horizontal sample: its normal is true vertical, (0, cos e, sin e) in the lab frame
-   AddSampleLog(ws, LogName="gravity_surface_normal", LogText="0,0.99993728,-0.01119977", LogType="String")
+   SetReflectometryGravityParameters(Workspace=ws)
    md = ConvertToMD(InputWorkspace=ws, QDimensions="Q3DGravity", dEAnalysisMode="Elastic",
                     Q3DFrames="Q_lab", MinValues="-0.1,-0.1,-0.1", MaxValues="0.1,0.1,0.1")
 
